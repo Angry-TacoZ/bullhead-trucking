@@ -110,7 +110,10 @@ const saferRows = [
             class="owner-photo"
           />
           <figcaption>
-            <span>{OWNER_PHOTO.role}</span>
+            <div class="owner-caption-text">
+              <strong class="owner-name">{OWNER_PHOTO.name}</strong>
+              <span class="owner-role">{OWNER_PHOTO.role}</span>
+            </div>
             <span class="spec-plate">Carlisle, PA</span>
           </figcaption>
         </figure>
@@ -119,11 +122,11 @@ const saferRows = [
           <SectionHeading
             kicker="Leadership"
             title="Hands-On Ownership"
-            subtitle="Every load dispatched by Bullhead Trucking LLC carries direct owner accountability—from initial rate and schedule confirmation through final delivery."
+            subtitle="Led by owner Christine Segebart Metcalf, every load dispatched by Bullhead Trucking LLC carries direct personal accountability—from rate confirmation through final delivery."
           />
 
           <p class="body-copy">
-            As an independent, Carlisle-based motor carrier, Bullhead Trucking LLC operates on personal relationships rather than automated call queues. When shippers or receivers call our yard, they reach leadership that knows every tractor, driver, and lane commitment firsthand.
+            As an independent, Carlisle-based motor carrier led by <strong>{OWNER_PHOTO.name}</strong>, Bullhead Trucking LLC operates on personal relationships rather than automated call queues. When shippers or receivers call our yard, they reach leadership that knows every tractor, driver, and lane commitment firsthand.
           </p>
 
           <div class="owner-highlights">
@@ -267,6 +270,23 @@ const saferRows = [
     aspect-ratio: 3 / 4;
     object-fit: cover;
     object-position: center top;
+  }
+
+  .owner-caption-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .owner-name {
+    color: #ffffff;
+    font-size: 0.96rem;
+    line-height: 1.2;
+  }
+
+  .owner-role {
+    color: #cbd5e1;
+    font-size: 0.82rem;
   }
 
   .owner-highlights {

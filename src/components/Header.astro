@@ -16,9 +16,8 @@ const navItems = [
   <div class="utility-bar">
     <div class="container utility-inner">
       <div class="utility-meta">
-        <span><strong>{COMPANY.address.city}, {COMPANY.address.state}</strong></span>
-        <span class="sep">·</span>
-        <span>USDOT #{COMPANY.usdot}</span>
+        <span class="prototype-badge highway-label">Prototype Website</span>
+        <span class="nowrap"><strong>{COMPANY.address.city}, {COMPANY.address.state}</strong> · USDOT #{COMPANY.usdot}</span>
         <span class="sep hide-sm">·</span>
         <span class="hide-sm">{COMPANY.mc}</span>
         <span class="sep hide-sm">·</span>
@@ -110,7 +109,24 @@ const navItems = [
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 0.45rem;
+    gap: 0.55rem;
+  }
+
+  .nowrap {
+    white-space: nowrap;
+  }
+
+  .prototype-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.16rem 0.55rem;
+    border-radius: 999px;
+    background: var(--amber-bright);
+    color: var(--kenworth-navy);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
   }
 
   .sep {

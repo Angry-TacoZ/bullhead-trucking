@@ -145,6 +145,7 @@ export const FLEET_PHOTOS = {
 
 export const OWNER_PHOTO = {
   src: '/images/owner.jpg',
-  alt: 'Owner of Bullhead Trucking LLC',
+  name: 'Christine Segebart Metcalf',
+  alt: 'Christine Segebart Metcalf, Owner of Bullhead Trucking LLC',
   role: 'Owner · Bullhead Trucking LLC',
 } as const;
