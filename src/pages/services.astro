@@ -1,0 +1,283 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import CargoIcon from '../components/CargoIcon.astro';
+import { COMPANY, CARGO_CATEGORIES } from '../data/company';
+---
+
+<Layout
+  title="Freight Services | Bullhead Trucking LLC"
+  description="Freight services offered by Bullhead Trucking LLC in Carlisle, PA: General Freight, Food, Beverages, Paper Products, and Commodities Dry Bulk."
+>
+  <section class="page-banner">
+    <div class="container page-banner-inner">
+      <span class="kicker-pill kicker-pill-dark">
+        SAFER Cargo Categories · {COMPANY.address.city}, {COMPANY.address.state}
+      </span>
+      <h1 class="truck-heading">FREIGHT SERVICES</h1>
+      <p>
+        Practical, scheduled hauling across five core cargo categories listed on Bullhead Trucking LLC&apos;s FMCSA carrier profile—supported by a focused 3-tractor fleet and direct Carlisle dispatch.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-white">
+    <div class="container">
+      <SectionHeading
+        kicker="Cargo Matrix"
+        title="Five Specialized Cargo Lanes"
+        subtitle="Select a cargo type below to pre-fill our quote request form or call dispatch directly for lane availability."
+      />
+
+      <div class="services-list">
+        {CARGO_CATEGORIES.map((cargo, idx) => (
+          <article class="card card-hover service-row">
+            <div class="service-main">
+              <div class="service-header">
+                <CargoIcon icon={cargo.icon} />
+                <div>
+                  <span class="highway-label service-index">Category 0{idx + 1}</span>
+                  <h3 class="truck-heading-light service-title">{cargo.name}</h3>
+                </div>
+              </div>
+              <p class="service-tagline">{cargo.tagline}</p>
+              <p class="service-desc">{cargo.description}</p>
+            </div>
+
+            <div class="service-side">
+              <h4 class="highway-label">Operational Highlights</h4>
+              <ul>
+                {cargo.highlights.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+              <a
+                href={`/contact?cargo=${encodeURIComponent(cargo.slug)}`}
+                class="btn btn-navy service-btn"
+              >
+                Request {cargo.name} Quote
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-subtle">
+    <div class="container workflow-layout">
+      <div>
+        <SectionHeading
+          kicker="How Dispatch Works"
+          title="Three-Step Load Coordination"
+          subtitle="Built for shippers and warehouse coordinators who value clear answers and reliable dock arrival times."
+        />
+
+        <div class="steps-grid">
+          <div class="card step-card">
+            <span class="step-num highway-label">Step 01</span>
+            <h3>Lane &amp; Cargo Review</h3>
+            <p>
+              Share origin, destination, cargo type, weight, and appointment window via phone or our inquiry form.
+            </p>
+          </div>
+          <div class="card step-card">
+            <span class="step-num highway-label">Step 02</span>
+            <h3>Compliance &amp; Schedule Match</h3>
+            <p>
+              Confirm current operating authority, COI documentation, and tractor availability directly with dispatch.
+            </p>
+          </div>
+          <div class="card step-card">
+            <span class="step-num highway-label">Step 03</span>
+            <h3>Direct Tractor Execution</h3>
+            <p>
+              Your freight moves with direct driver-to-dispatch communication from Carlisle yard departure to final POD.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card corridor-card">
+        <span class="kicker-pill kicker-pill-light">Strategic Location</span>
+        <h3 class="highway-label corridor-heading">{COMPANY.corridor}</h3>
+        <p>
+          Located at <strong>{COMPANY.address.full}</strong>, Bullhead Trucking LLC sits in one of Pennsylvania&apos;s most active warehousing and distribution hubs—giving rapid access to:
+        </p>
+        <ul class="corridor-list">
+          <li>Interstate 81 north/south distribution spine</li>
+          <li>Interstate 76 (PA Turnpike) east/west commercial lanes</li>
+          <li>Central PA food, beverage, and paper fulfillment parks</li>
+        </ul>
+
+        <div class="compliance-box">
+          <h3>Authority &amp; Verification Notice</h3>
+          <p>
+            Per FMCSA SAFER ({COMPANY.snapshotDate}), USDOT #{COMPANY.usdot} is <strong>{COMPANY.usdotStatus}</strong>, while interstate for-hire Operating Authority is listed as <strong>NOT AUTHORIZED</strong> (note: this does not apply to private or intrastate operations) and MCS-150 registration is marked outdated. Shippers and brokers should confirm active authority status and insurance certificates directly with dispatch at{' '}
+            <a href={COMPANY.phoneHref}>{COMPANY.phone}</a> or via{' '}
+            <a href={COMPANY.saferUrl} target="_blank" rel="noopener noreferrer">FMCSA SAFER</a>.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .services-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .service-row {
+    display: grid;
+    grid-template-columns: 1.3fr 0.95fr;
+    gap: 2rem;
+    padding: 1.75rem;
+    border-left: 5px solid var(--kenworth-blue);
+  }
+
+  .service-row:nth-child(even) {
+    border-left-color: var(--decal-purple);
+  }
+
+  .service-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .service-index {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--amber-signal);
+  }
+
+  .service-title {
+    margin: 0.1rem 0 0;
+    font-size: 1.5rem;
+  }
+
+  .service-tagline {
+    margin: 0 0 0.55rem;
+    font-weight: 700;
+    color: var(--decal-purple);
+  }
+
+  .service-desc {
+    margin: 0;
+    color: var(--ink-secondary);
+  }
+
+  .service-side {
+    background: var(--bg-page);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .service-side h4 {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--kenworth-navy);
+  }
+
+  .service-side ul {
+    margin: 0;
+    padding-left: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: 0.92rem;
+    color: var(--ink-secondary);
+  }
+
+  .service-btn {
+    width: 100%;
+  }
+
+  .workflow-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .step-card {
+    padding: 1.35rem;
+    border-top: 4px solid var(--amber-signal);
+  }
+
+  .step-num {
+    display: inline-block;
+    font-size: 0.82rem;
+    color: var(--decal-purple);
+    margin-bottom: 0.35rem;
+  }
+
+  .step-card h3 {
+    margin: 0 0 0.45rem;
+    font-size: 1.04rem;
+    color: var(--kenworth-navy);
+  }
+
+  .step-card p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+  }
+
+  .corridor-card {
+    padding: 1.65rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .corridor-heading {
+    margin: 0;
+    font-size: 1.45rem;
+    color: var(--kenworth-navy);
+  }
+
+  .corridor-card > p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--ink-secondary);
+  }
+
+  .corridor-list {
+    margin: 0;
+    padding-left: 1.2rem;
+    color: var(--ink-primary);
+    font-size: 0.94rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .compliance-box a {
+    color: var(--kenworth-blue);
+    font-weight: 700;
+  }
+
+  @media (max-width: 960px) {
+    .service-row,
+    .workflow-layout,
+    .steps-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

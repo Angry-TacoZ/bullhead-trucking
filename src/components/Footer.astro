@@ -1,0 +1,138 @@
+---
+import { COMPANY } from '../data/company';
+import BullheadEmblem from './BullheadEmblem.astro';
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <BullheadEmblem variant="footer" />
+      <p class="footer-desc">
+        Carlisle, Pennsylvania motor carrier operating Kenworth tractor equipment with direct dispatch and reliable regional freight execution.
+      </p>
+      <div class="footer-plates">
+        <span class="spec-plate">USDOT #{COMPANY.usdot}</span>
+        <span class="spec-plate">{COMPANY.mc}</span>
+        <span class="spec-plate">DUNS {COMPANY.duns}</span>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="highway-label">Navigation</h3>
+      <ul class="footer-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/services">Services</a></li>
+        <li><a href="/about">About &amp; Carrier Profile</a></li>
+        <li><a href="/contact">Contact &amp; Dispatch</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="highway-label">Dispatch &amp; Location</h3>
+      <ul class="footer-contact">
+        <li><strong>{COMPANY.legalName}</strong></li>
+        <li>{COMPANY.address.street}</li>
+        <li>{COMPANY.address.city}, {COMPANY.address.state} {COMPANY.address.zip}</li>
+        <li>
+          <a href={COMPANY.phoneHref}>{COMPANY.phone}</a>
+        </li>
+        <li class="safer-link-item">
+          <a href={COMPANY.saferUrl} target="_blank" rel="noopener noreferrer">
+            Verify FMCSA SAFER Snapshot ↗
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <span>© {new Date().getFullYear()} {COMPANY.legalName}. Prototype website for local preview.</span>
+      <span>Carrier data per FMCSA SAFER snapshot ({COMPANY.snapshotDate}).</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--kenworth-navy);
+    color: #dbe7f7;
+    border-top: 4px solid var(--amber-bright);
+    margin-top: auto;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 0.9fr 1.1fr;
+    gap: 2.5rem;
+    padding: 3.5rem 0 2.75rem;
+  }
+
+  .footer-desc {
+    margin: 0.75rem 0 1.25rem;
+    color: #bdd0e8;
+    font-size: 0.94rem;
+    max-width: 44ch;
+  }
+
+  .footer-plates {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .site-footer h3 {
+    margin: 0 0 1rem;
+    font-size: 0.95rem;
+    color: var(--amber-bright);
+  }
+
+  .footer-links,
+  .footer-contact {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    font-size: 0.94rem;
+  }
+
+  .footer-links a,
+  .footer-contact a {
+    color: #dbe7f7;
+    text-decoration: none;
+  }
+
+  .footer-links a:hover,
+  .footer-contact a:hover {
+    color: var(--amber-bright);
+    text-decoration: underline;
+  }
+
+  .safer-link-item {
+    margin-top: 0.4rem;
+  }
+
+  .footer-bottom {
+    background: #071934;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1rem 0;
+    font-size: 0.84rem;
+    color: #9cb3cf;
+  }
+
+  .footer-bottom-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 860px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+</style>

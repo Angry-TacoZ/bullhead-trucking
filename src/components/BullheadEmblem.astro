@@ -1,0 +1,200 @@
+---
+interface Props {
+  variant?: 'compact' | 'hero' | 'footer';
+}
+
+const { variant = 'compact' } = Astro.props;
+---
+
+{variant === 'compact' ? (
+  <span class="emblem-compact">
+    <svg
+      class="emblem-skull-icon"
+      viewBox="0 0 120 72"
+      width="48"
+      height="29"
+      aria-hidden="true"
+    >
+      <!-- Longhorn curved horns -->
+      <path
+        d="M8 22 C24 30, 38 28, 49 23 L52 31 C38 35, 22 36, 6 24 Z"
+        fill="#f8fafc"
+        stroke="#4c2478"
+        stroke-width="2"
+      />
+      <path
+        d="M112 22 C96 30, 82 28, 71 23 L68 31 C82 35, 98 36, 114 24 Z"
+        fill="#f8fafc"
+        stroke="#4c2478"
+        stroke-width="2"
+      />
+      <!-- Skull center -->
+      <path
+        d="M47 18 L73 18 L77 33 L70 60 L60 66 L50 60 L43 33 Z"
+        fill="#ffffff"
+        stroke="#4c2478"
+        stroke-width="2.4"
+      />
+      <!-- Brow & eye sockets -->
+      <ellipse cx="52" cy="36" rx="4.2" ry="5.5" fill="#13437f" />
+      <ellipse cx="68" cy="36" rx="4.2" ry="5.5" fill="#13437f" />
+      <!-- Nose shading matching truck door decal -->
+      <path d="M55 51 L65 51 L63 62 L60 64 L57 62 Z" fill="#582f87" />
+    </svg>
+    <span class="emblem-compact-text">
+      <span class="emblem-title">BULL HEAD</span>
+      <span class="emblem-sub">TRUCKING LLC · CARLISLE, PA</span>
+    </span>
+  </span>
+) : (
+  <div class={`emblem-badge emblem-badge-${variant}`}>
+    <svg
+      viewBox="0 0 360 170"
+      width="300"
+      height="142"
+      role="img"
+      aria-label="Bull Head Trucking LLC emblem inspired by the Kenworth cab door decal"
+    >
+      <defs>
+        <filter id="decal-shadow" x="-10%" y="-10%" width="120%" height="120%">
+          <feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#2b124c" flood-opacity="0.7" />
+        </filter>
+      </defs>
+      <!-- Longhorn horns sweeping over BULL and HEAD -->
+      <path
+        d="M28 42 C68 62, 116 58, 152 44 L158 58 C118 68, 70 70, 22 44 Z"
+        fill="#f8fafc"
+        stroke="#4c2478"
+        stroke-width="2.5"
+        filter="url(#decal-shadow)"
+      />
+      <path
+        d="M332 42 C292 62, 244 58, 208 44 L202 58 C242 68, 290 70, 338 44 Z"
+        fill="#f8fafc"
+        stroke="#4c2478"
+        stroke-width="2.5"
+        filter="url(#decal-shadow)"
+      />
+      <!-- BULL / HEAD lettering -->
+      <text
+        x="82"
+        y="92"
+        text-anchor="middle"
+        class="svg-rye"
+        font-size="40"
+        fill="#ffffff"
+        stroke="#4c2478"
+        stroke-width="4"
+        paint-order="stroke fill"
+        filter="url(#decal-shadow)"
+      >
+        BULL
+      </text>
+      <text
+        x="278"
+        y="92"
+        text-anchor="middle"
+        class="svg-rye"
+        font-size="40"
+        fill="#ffffff"
+        stroke="#4c2478"
+        stroke-width="4"
+        paint-order="stroke fill"
+        filter="url(#decal-shadow)"
+      >
+        HEAD
+      </text>
+      <!-- Center Bull Skull -->
+      <path
+        d="M154 28 L206 28 L214 54 L202 104 L180 116 L158 104 L146 54 Z"
+        fill="#ffffff"
+        stroke="#4c2478"
+        stroke-width="3"
+        filter="url(#decal-shadow)"
+      />
+      <path d="M162 40 L198 40 L194 52 L166 52 Z" fill="#e2e8f0" />
+      <ellipse cx="166" cy="64" rx="6" ry="9" fill="#0b2447" />
+      <ellipse cx="194" cy="64" rx="6" ry="9" fill="#0b2447" />
+      <path d="M178 46 L182 46 L181 84 L179 84 Z" fill="#cbd5e1" />
+      <path d="M170 92 L190 92 L187 109 L180 113 L173 109 Z" fill="#582f87" />
+      <!-- TRUCKING LLC below -->
+      <text
+        x="174"
+        y="148"
+        text-anchor="middle"
+        class="svg-rye"
+        font-size="30"
+        letter-spacing="2"
+        fill="#ffffff"
+        stroke="#4c2478"
+        stroke-width="3.5"
+        paint-order="stroke fill"
+        filter="url(#decal-shadow)"
+      >
+        TRUCKING
+      </text>
+      <text
+        x="284"
+        y="148"
+        text-anchor="start"
+        class="svg-cond"
+        font-size="14"
+        fill="#f59e0b"
+      >
+        LLC
+      </text>
+    </svg>
+  </div>
+)}
+
+<style>
+  .emblem-compact {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+  }
+
+  .emblem-skull-icon {
+    flex-shrink: 0;
+  }
+
+  .emblem-compact-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
+  }
+
+  .emblem-title {
+    font-family: 'Rye', Georgia, serif;
+    font-size: 1.25rem;
+    letter-spacing: 0.04em;
+    color: var(--kenworth-blue);
+    text-shadow: 1.5px 1.5px 0 rgba(88, 47, 135, 0.22);
+  }
+
+  .emblem-sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--decal-purple);
+    margin-top: 2px;
+  }
+
+  .emblem-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .svg-rye {
+    font-family: 'Rye', Georgia, serif;
+  }
+
+  .svg-cond {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+</style>

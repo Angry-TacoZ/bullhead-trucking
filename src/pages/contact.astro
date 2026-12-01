@@ -1,0 +1,463 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { COMPANY, CARGO_CATEGORIES } from '../data/company';
+---
+
+<Layout
+  title="Contact & Dispatch | Bullhead Trucking LLC"
+  description="Contact Bullhead Trucking LLC dispatch in Carlisle, PA at (717) 462-0069 or submit a prototype freight quote inquiry."
+>
+  <section class="page-banner">
+    <div class="container page-banner-inner">
+      <span class="kicker-pill kicker-pill-dark">
+        Carlisle Dispatch · {COMPANY.phone}
+      </span>
+      <h1 class="truck-heading">CONTACT &amp; DISPATCH</h1>
+      <p>
+        Reach our Carlisle, PA dispatch office directly by phone or prepare a freight inquiry with your cargo type, pickup point, and delivery schedule.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-white">
+    <div class="container contact-grid">
+      <!-- Left Column: Direct Dispatch Info -->
+      <div class="dispatch-col">
+        <SectionHeading
+          kicker="Direct Contact"
+          title="Speak With Dispatch"
+          subtitle="Fast answers on equipment availability, scheduling, and carrier documentation."
+        />
+
+        <div class="card dispatch-card">
+          <div class="dispatch-block">
+            <span class="highway-label block-label">Dispatch Phone</span>
+            <a href={COMPANY.phoneHref} class="dispatch-phone">{COMPANY.phone}</a>
+            <p>Direct telephone line for load inquiries and scheduling.</p>
+          </div>
+
+          <div class="dispatch-block">
+            <span class="highway-label block-label">Physical &amp; Mailing Address</span>
+            <address class="dispatch-address">
+              <strong>{COMPANY.legalName}</strong><br />
+              {COMPANY.address.street}<br />
+              {COMPANY.address.city}, {COMPANY.address.state} {COMPANY.address.zip}
+            </address>
+          </div>
+
+          <div class="dispatch-block">
+            <span class="highway-label block-label">Carrier Identifiers</span>
+            <div class="plate-row">
+              <span class="spec-plate">USDOT #{COMPANY.usdot}</span>
+              <span class="spec-plate">{COMPANY.mc}</span>
+              <span class="spec-plate">DUNS {COMPANY.duns}</span>
+            </div>
+          </div>
+
+          <div class="compliance-box">
+            <h3>Corridor &amp; Verification Note</h3>
+            <p>
+              Based off the {COMPANY.corridor} in Carlisle, PA. Verify live federal records anytime on{' '}
+              <a href={COMPANY.saferUrl} target="_blank" rel="noopener noreferrer">FMCSA SAFER</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Prototype Quote Form -->
+      <div class="form-col">
+        <div class="card form-card">
+          <div class="form-head">
+            <span class="kicker-pill kicker-pill-light">Local Prototype Form</span>
+            <h2 class="truck-heading-light form-title">Freight Quote Inquiry</h2>
+            <p class="form-note">
+              Prototype notice: this local preview validates your shipment details in the browser without transmitting data to an external server. For immediate dispatch, call <a href={COMPANY.phoneHref}>{COMPANY.phone}</a>.
+            </p>
+          </div>
+
+          <form id="quote-form" novalidate>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="contact-name">Your Name <span aria-hidden="true">*</span></label>
+                <input id="contact-name" name="name" type="text" placeholder="Jane Doe" required />
+                <span class="field-error" data-error-for="name"></span>
+              </div>
+
+              <div class="field">
+                <label for="company-name">Company / Shipper</label>
+                <input id="company-name" name="company" type="text" placeholder="Cumberland Valley Supply" />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="contact-phone">Phone Number <span aria-hidden="true">*</span></label>
+                <input id="contact-phone" name="phone" type="tel" placeholder="(717) 555-0142" required />
+                <span class="field-error" data-error-for="phone"></span>
+              </div>
+
+              <div class="field">
+                <label for="contact-email">Email Address <span aria-hidden="true">*</span></label>
+                <input id="contact-email" name="email" type="email" placeholder="shipping@company.com" required />
+                <span class="field-error" data-error-for="email"></span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="cargo-type">Cargo Category <span aria-hidden="true">*</span></label>
+              <select id="cargo-type" name="cargo" required>
+                <option value="">Select cargo category...</option>
+                {CARGO_CATEGORIES.map((cargo) => (
+                  <option value={cargo.slug}>{cargo.name}</option>
+                ))}
+              </select>
+              <span class="field-error" data-error-for="cargo"></span>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="pickup-location">Pickup City / State <span aria-hidden="true">*</span></label>
+                <input id="pickup-location" name="pickup" type="text" placeholder="Carlisle, PA" required />
+                <span class="field-error" data-error-for="pickup"></span>
+              </div>
+
+              <div class="field">
+                <label for="delivery-location">Delivery City / State <span aria-hidden="true">*</span></label>
+                <input id="delivery-location" name="delivery" type="text" placeholder="Harrisburg, PA" required />
+                <span class="field-error" data-error-for="delivery"></span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="shipment-notes">Load Details (Weight, Pallet Count, Target Date)</label>
+              <textarea
+                id="shipment-notes"
+                name="notes"
+                rows="4"
+                placeholder="Approx. 38,000 lbs, 22 pallets, dock-high pickup Tuesday morning..."
+              ></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary submit-btn">Preview Inquiry Summary</button>
+            </div>
+          </form>
+
+          <div id="form-confirmation" class="confirmation-panel" hidden>
+            <span class="kicker-pill kicker-pill-light">Prototype Summary Ready</span>
+            <h3 class="highway-label">Inquiry Captured Locally</h3>
+            <p>
+              No backend is connected in this localhost prototype. Review your entered shipment details below or call dispatch at <a href={COMPANY.phoneHref}>{COMPANY.phone}</a>:
+            </p>
+            <dl id="summary-list" class="summary-list"></dl>
+            <button type="button" id="reset-form-btn" class="btn btn-outline-dark">
+              Start Another Inquiry
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const form = document.getElementById('quote-form') as HTMLFormElement | null;
+  const cargoSelect = document.getElementById('cargo-type') as HTMLSelectElement | null;
+  const confirmation = document.getElementById('form-confirmation') as HTMLElement | null;
+  const summaryList = document.getElementById('summary-list') as HTMLElement | null;
+  const resetBtn = document.getElementById('reset-form-btn') as HTMLButtonElement | null;
+
+  // Pre-fill cargo category from ?cargo= query param when coming from Services or Home
+  const params = new URLSearchParams(window.location.search);
+  const preselectedCargo = params.get('cargo');
+  if (preselectedCargo && cargoSelect) {
+    const matchedOption = Array.from(cargoSelect.options).find(
+      (opt) => opt.value.toLowerCase() === preselectedCargo.toLowerCase()
+    );
+    if (matchedOption) {
+      cargoSelect.value = matchedOption.value;
+    }
+  }
+
+  function setError(fieldName: string, message: string) {
+    const el = document.querySelector(`[data-error-for="${fieldName}"]`);
+    if (el) el.textContent = message;
+  }
+
+  function clearErrors() {
+    document.querySelectorAll('.field-error').forEach((el) => {
+      el.textContent = '';
+    });
+  }
+
+  if (form && confirmation && summaryList) {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      clearErrors();
+
+      const data = new FormData(form);
+      const name = String(data.get('name') || '').trim();
+      const company = String(data.get('company') || '').trim();
+      const phone = String(data.get('phone') || '').trim();
+      const email = String(data.get('email') || '').trim();
+      const cargo = String(data.get('cargo') || '').trim();
+      const pickup = String(data.get('pickup') || '').trim();
+      const delivery = String(data.get('delivery') || '').trim();
+      const notes = String(data.get('notes') || '').trim();
+
+      let hasError = false;
+      if (!name) {
+        setError('name', 'Please enter your name.');
+        hasError = true;
+      }
+      if (!phone || phone.replace(/\D/g, '').length < 7) {
+        setError('phone', 'Please enter a valid phone number.');
+        hasError = true;
+      }
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setError('email', 'Please enter a valid email address.');
+        hasError = true;
+      }
+      if (!cargo) {
+        setError('cargo', 'Please choose a cargo category.');
+        hasError = true;
+      }
+      if (!pickup) {
+        setError('pickup', 'Please enter a pickup city/state.');
+        hasError = true;
+      }
+      if (!delivery) {
+        setError('delivery', 'Please enter a delivery city/state.');
+        hasError = true;
+      }
+
+      if (hasError) return;
+
+      const entries: [string, string][] = [
+        ['Contact', company ? `${name} (${company})` : name],
+        ['Phone', phone],
+        ['Email', email],
+        ['Cargo Type', cargo],
+        ['Lane', `${pickup} → ${delivery}`],
+        ['Notes', notes || 'None provided'],
+      ];
+
+      summaryList.innerHTML = '';
+      for (const [label, val] of entries) {
+        const dt = document.createElement('dt');
+        dt.textContent = label;
+        const dd = document.createElement('dd');
+        dd.textContent = val;
+        summaryList.appendChild(dt);
+        summaryList.appendChild(dd);
+      }
+
+      form.hidden = true;
+      confirmation.hidden = false;
+    });
+  }
+
+  if (resetBtn && form && confirmation) {
+    resetBtn.addEventListener('click', () => {
+      form.reset();
+      clearErrors();
+      confirmation.hidden = true;
+      form.hidden = false;
+    });
+  }
+</script>
+
+<style>
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 2.25rem;
+    align-items: start;
+  }
+
+  .dispatch-card {
+    padding: 1.65rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+    border-top: 4px solid var(--kenworth-blue);
+  }
+
+  .block-label {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--decal-purple);
+    margin-bottom: 0.3rem;
+  }
+
+  .dispatch-phone {
+    display: inline-block;
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--kenworth-navy);
+    text-decoration: none;
+  }
+
+  .dispatch-phone:hover {
+    color: var(--kenworth-blue);
+    text-decoration: underline;
+  }
+
+  .dispatch-block p {
+    margin: 0.25rem 0 0;
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+  }
+
+  .dispatch-address {
+    font-style: normal;
+    color: var(--ink-primary);
+    line-height: 1.55;
+  }
+
+  .plate-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+  }
+
+  .compliance-box a {
+    color: var(--kenworth-blue);
+    font-weight: 700;
+  }
+
+  .form-card {
+    padding: 1.85rem;
+    border-top: 4px solid var(--decal-purple);
+  }
+
+  .form-head {
+    margin-bottom: 1.4rem;
+  }
+
+  .form-title {
+    margin: 0.7rem 0 0.45rem;
+    font-size: 1.7rem;
+  }
+
+  .form-note {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+  }
+
+  .form-note a {
+    color: var(--kenworth-blue);
+    font-weight: 700;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .form-row-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--kenworth-navy);
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    padding: 0.72rem 0.85rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    font: inherit;
+    font-size: 0.95rem;
+    color: var(--ink-primary);
+    background: #ffffff;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--kenworth-blue);
+    box-shadow: 0 0 0 3px rgba(19, 67, 127, 0.15);
+  }
+
+  .field-error {
+    min-height: 1.05em;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #b91c1c;
+  }
+
+  .submit-btn {
+    width: 100%;
+  }
+
+  .confirmation-panel {
+    background: var(--bg-page);
+    border: 1px solid var(--border-light);
+    border-left: 4px solid var(--amber-signal);
+    border-radius: var(--radius-md);
+    padding: 1.4rem;
+  }
+
+  .confirmation-panel h3 {
+    margin: 0.65rem 0 0.4rem;
+    font-size: 1.3rem;
+    color: var(--kenworth-navy);
+  }
+
+  .confirmation-panel p {
+    margin: 0 0 1rem;
+    font-size: 0.92rem;
+    color: var(--ink-secondary);
+  }
+
+  .summary-list {
+    margin: 0 0 1.2rem;
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 0.45rem 0.85rem;
+    font-size: 0.92rem;
+  }
+
+  .summary-list dt {
+    font-weight: 700;
+    color: var(--kenworth-navy);
+  }
+
+  .summary-list dd {
+    margin: 0;
+    color: var(--ink-primary);
+  }
+
+  @media (max-width: 920px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .form-row-2,
+    .summary-list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
