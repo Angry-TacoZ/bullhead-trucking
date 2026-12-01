@@ -133,13 +133,13 @@ export const CARGO_CATEGORIES: CargoCategory[] = [
 export const FLEET_PHOTOS = {
   yard: {
     src: '/images/kenworth-yard.jpg',
-    alt: 'Bullhead Trucking LLC blue Kenworth Unit 55023 tractor parked in gravel yard',
-    caption: 'Kenworth Unit #55023 — Carlisle, PA fleet equipment ready for dispatch.',
+    alt: 'Bullhead Trucking LLC Unit 55023 tractor parked in gravel yard',
+    caption: 'Unit #55023 — Carlisle, PA fleet equipment ready for dispatch.',
   },
   autumn: {
     src: '/images/kenworth-autumn.jpg',
-    alt: 'Bullhead Trucking LLC blue Kenworth sleeper tractor featuring the Bull Head Trucking door decal',
-    caption: 'Blue Kenworth sleeper tractor displaying the Bull Head Trucking LLC cab emblem.',
+    alt: 'Bullhead Trucking LLC sleeper tractor featuring the Bull Head Trucking door decal',
+    caption: 'Sleeper tractor displaying the Bull Head Trucking LLC cab emblem.',
   },
 } as const;
 
