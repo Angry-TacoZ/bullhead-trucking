@@ -15,7 +15,7 @@ import { COMPANY, CARGO_CATEGORIES } from '../data/company';
       </span>
       <h1 class="truck-heading">CONTACT &amp; DISPATCH</h1>
       <p>
-        Reach our Carlisle, PA dispatch office directly by phone or prepare a freight inquiry with your cargo type, pickup point, and delivery schedule.
+        Call our dispatch office to check lane availability or draft a freight quote inquiry below.
       </p>
     </div>
   </section>
@@ -25,16 +25,16 @@ import { COMPANY, CARGO_CATEGORIES } from '../data/company';
       <!-- Left Column: Direct Dispatch Info -->
       <div class="dispatch-col">
         <SectionHeading
-          kicker="Direct Contact"
-          title="Speak With Dispatch"
-          subtitle="Fast answers on equipment availability, scheduling, and carrier documentation."
+          kicker="Dispatch Desk"
+          title="Reach Our Office"
+          subtitle="Quick answers on scheduling, rates, and carrier paperwork."
         />
 
         <div class="card dispatch-card">
           <div class="dispatch-block">
             <span class="highway-label block-label">Dispatch Phone</span>
             <a href={COMPANY.phoneHref} class="dispatch-phone">{COMPANY.phone}</a>
-            <p>Direct telephone line for load inquiries and scheduling.</p>
+            <p>Primary phone line for rate inquiries and load scheduling.</p>
           </div>
 
           <div class="dispatch-block">
@@ -58,7 +58,7 @@ import { COMPANY, CARGO_CATEGORIES } from '../data/company';
           <div class="compliance-box">
             <h3>Corridor &amp; Verification Note</h3>
             <p>
-              Based off the {COMPANY.corridor} in Carlisle, PA. Verify live federal records anytime on{' '}
+              Serving Cumberland Valley and regional lanes off I-81 and I-76. Verify live records anytime on{' '}
               <a href={COMPANY.saferUrl} target="_blank" rel="noopener noreferrer">FMCSA SAFER</a>.
             </p>
           </div>
@@ -69,10 +69,10 @@ import { COMPANY, CARGO_CATEGORIES } from '../data/company';
       <div class="form-col">
         <div class="card form-card">
           <div class="form-head">
-            <span class="kicker-pill kicker-pill-light">Local Prototype Form</span>
+            <span class="kicker-pill kicker-pill-light">Quote Form Preview</span>
             <h2 class="truck-heading-light form-title">Freight Quote Inquiry</h2>
             <p class="form-note">
-              Prototype notice: this local preview validates your shipment details in the browser without transmitting data to an external server. For immediate dispatch, call <a href={COMPANY.phoneHref}>{COMPANY.phone}</a>.
+              This preview form validates your shipment details in the browser without sending data externally. For immediate scheduling, call <a href={COMPANY.phoneHref}>{COMPANY.phone}</a>.
             </p>
           </div>
 
