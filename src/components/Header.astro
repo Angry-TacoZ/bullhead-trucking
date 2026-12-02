@@ -1,14 +1,15 @@
 ---
 import { COMPANY } from '../data/company';
+import { withBase, normalizePath } from '../utils/url';
 import BullheadEmblem from './BullheadEmblem.astro';
 
-const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const currentPath = normalizePath(Astro.url.pathname);
 
 const navItems = [
   { href: '/', label: 'Home' },
-  { href: '/services', label: 'Services' },
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/services/', label: 'Services' },
+  { href: '/about/', label: 'About' },
+  { href: '/contact/', label: 'Contact' },
 ];
 ---
 
@@ -31,7 +32,7 @@ const navItems = [
 
   <div class="nav-bar">
     <div class="container nav-inner">
-      <a href="/" class="brand-link" aria-label="Bullhead Trucking LLC Home">
+      <a href={withBase('/')} class="brand-link" aria-label="Bullhead Trucking LLC Home">
         <BullheadEmblem variant="compact" />
       </a>
 
@@ -50,11 +51,12 @@ const navItems = [
       <nav id="primary-navigation" class="primary-nav" aria-label="Primary navigation">
         <ul>
           {navItems.map((item) => {
-            const isActive = pathname === item.href;
+            const targetHref = withBase(item.href);
+            const isActive = currentPath === normalizePath(targetHref);
             return (
               <li>
                 <a
-                  href={item.href}
+                  href={targetHref}
                   class={isActive ? 'nav-link active' : 'nav-link'}
                   aria-current={isActive ? 'page' : undefined}
                 >
@@ -64,7 +66,7 @@ const navItems = [
             );
           })}
         </ul>
-        <a href="/contact" class="btn btn-primary nav-cta">Request a Quote</a>
+        <a href={withBase('/contact/')} class="btn btn-primary nav-cta">Request a Quote</a>
       </nav>
     </div>
   </div>

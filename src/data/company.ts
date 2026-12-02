@@ -10,7 +10,7 @@ export interface CargoCategory {
 
 export const COMPANY = {
   legalName: 'Bullhead Trucking LLC',
-  displayTitle: 'BULL HEAD',
+  displayTitle: 'BULLHEAD',
   displaySubtitle: 'TRUCKING LLC',
   usdot: '2310967',
   mc: 'MC-788952',
@@ -138,8 +138,8 @@ export const FLEET_PHOTOS = {
   },
   autumn: {
     src: '/images/kenworth-autumn.jpg',
-    alt: 'Bullhead Trucking LLC sleeper tractor featuring the Bull Head Trucking door decal',
-    caption: 'Sleeper tractor displaying the Bull Head Trucking LLC cab emblem.',
+    alt: 'Bullhead Trucking LLC sleeper tractor featuring the Bullhead Trucking door decal',
+    caption: 'Sleeper tractor displaying the Bullhead Trucking LLC cab emblem.',
   },
 } as const;
 

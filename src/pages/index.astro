@@ -4,6 +4,7 @@ import SectionHeading from '../components/SectionHeading.astro';
 import CargoIcon from '../components/CargoIcon.astro';
 import BullheadEmblem from '../components/BullheadEmblem.astro';
 import { COMPANY, CARGO_CATEGORIES, FLEET_PHOTOS } from '../data/company';
+import { withBase } from '../utils/url';
 ---
 
 <Layout
@@ -21,7 +22,7 @@ import { COMPANY, CARGO_CATEGORIES, FLEET_PHOTOS } from '../data/company';
         </div>
 
         <h1 class="truck-heading hero-title">
-          BULL HEAD<br />TRUCKING <span class="llc-tag">LLC</span>
+          BULLHEAD<br />TRUCKING <span class="llc-tag">LLC</span>
         </h1>
 
         <p class="hero-lead">
@@ -29,8 +30,8 @@ import { COMPANY, CARGO_CATEGORIES, FLEET_PHOTOS } from '../data/company';
         </p>
 
         <div class="hero-actions">
-          <a href="/contact" class="btn btn-primary">Request a Freight Quote</a>
-          <a href="/services" class="btn btn-outline-light">Explore Cargo Services</a>
+          <a href={withBase('/contact/')} class="btn btn-primary">Request a Freight Quote</a>
+          <a href={withBase('/services/')} class="btn btn-outline-light">Explore Cargo Services</a>
         </div>
 
         <div class="hero-trust-row">
@@ -49,7 +50,7 @@ import { COMPANY, CARGO_CATEGORIES, FLEET_PHOTOS } from '../data/company';
       <div class="hero-media">
         <figure class="photo-card hero-photo-card">
           <img
-            src={FLEET_PHOTOS.yard.src}
+            src={withBase(FLEET_PHOTOS.yard.src)}
             alt={FLEET_PHOTOS.yard.alt}
             width="1024"
             height="768"
@@ -110,7 +111,7 @@ import { COMPANY, CARGO_CATEGORIES, FLEET_PHOTOS } from '../data/company';
               </div>
             </div>
             <p class="cargo-desc">{cargo.description}</p>
-            <a href={`/contact?cargo=${encodeURIComponent(cargo.slug)}`} class="cargo-link">
+            <a href={withBase(`/contact/?cargo=${encodeURIComponent(cargo.slug)}`)} class="cargo-link">
               Quote {cargo.name} →
             </a>
           </article>
@@ -123,7 +124,7 @@ import { COMPANY, CARGO_CATEGORIES, FLEET_PHOTOS } from '../data/company';
             Compare lanes, confirm current authority &amp; COI documentation, or schedule a pickup with our Carlisle dispatch desk.
           </p>
           <div class="cta-card-actions">
-            <a href="/services" class="btn btn-primary">View Full Service Matrix</a>
+            <a href={withBase('/services/')} class="btn btn-primary">View Full Service Matrix</a>
             <a href={COMPANY.phoneHref} class="btn btn-outline-light">{COMPANY.phone}</a>
           </div>
         </article>
@@ -136,7 +137,7 @@ import { COMPANY, CARGO_CATEGORIES, FLEET_PHOTOS } from '../data/company';
     <div class="container spotlight-grid">
       <figure class="photo-card spotlight-photo-card">
         <img
-          src={FLEET_PHOTOS.autumn.src}
+          src={withBase(FLEET_PHOTOS.autumn.src)}
           alt={FLEET_PHOTOS.autumn.alt}
           width="720"
           height="960"
@@ -177,8 +178,8 @@ import { COMPANY, CARGO_CATEGORIES, FLEET_PHOTOS } from '../data/company';
         </div>
 
         <div class="spotlight-actions">
-          <a href="/about" class="btn btn-navy">View Carrier Profile &amp; SAFER Data</a>
-          <a href="/contact" class="btn btn-outline-dark">Contact Dispatch</a>
+          <a href={withBase('/about/')} class="btn btn-navy">View Carrier Profile &amp; SAFER Data</a>
+          <a href={withBase('/contact/')} class="btn btn-outline-dark">Contact Dispatch</a>
         </div>
       </div>
     </div>
@@ -195,7 +196,7 @@ import { COMPANY, CARGO_CATEGORIES, FLEET_PHOTOS } from '../data/company';
         </p>
       </div>
       <div class="cta-band-buttons">
-        <a href="/contact" class="btn btn-primary">Send Load Inquiry</a>
+        <a href={withBase('/contact/')} class="btn btn-primary">Send Load Inquiry</a>
         <a href={COMPANY.phoneHref} class="btn btn-outline-light">Call {COMPANY.phone}</a>
       </div>
     </div>

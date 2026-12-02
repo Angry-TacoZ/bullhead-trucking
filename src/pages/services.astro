@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import CargoIcon from '../components/CargoIcon.astro';
 import { COMPANY, CARGO_CATEGORIES } from '../data/company';
+import { withBase } from '../utils/url';
 ---
 
 <Layout
@@ -52,7 +53,7 @@ import { COMPANY, CARGO_CATEGORIES } from '../data/company';
                 ))}
               </ul>
               <a
-                href={`/contact?cargo=${encodeURIComponent(cargo.slug)}`}
+                href={withBase(`/contact/?cargo=${encodeURIComponent(cargo.slug)}`)}
                 class="btn btn-navy service-btn"
               >
                 Request {cargo.name} Quote
